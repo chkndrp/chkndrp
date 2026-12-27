@@ -5,12 +5,13 @@ on:
     - cron: "0 0 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-slim
-
-    permissions:
-      contents: write
+    timeout-minutes: 5
 
     steps:
       - uses: actions/checkout@v7
